@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Club</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👁️ Detalle del Club</h1>
+        </header>
+
+        <nav class="nav-menu">
+            <a th:href="@{/clubes}">⬅️ Volver a la lista</a>
+            <a th:href="@{/clubes/editar/{id}(id=${club.id})}" class="btn">✏️ Editar</a>
+        </nav>
+
+        <div class="detail-card">
+            <h3>Información del Club</h3>
+            <div class="detail-info">
+                <div class="detail-item">
+                    <strong>ID:</strong>
+                    <span th:text="${club.id}">1</span>
+                </div>
+                <div class="detail-item">
+                    <strong>Nombre:</strong>
+                    <span th:text="${club.nombre}">Club Ejemplo</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <h3>Entrenador (Relación @OneToOne)</h3>
+            <div th:if="${club.entrenador != null}">
+                <div class="detail-info">
+                    <div class="detail-item">
+                        <strong>Nombre:</strong>
+                        <span th:text="${club.entrenador.nombre + ' ' + club.entrenador.apellido}">Entrenador</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Edad:</strong>
+                        <span th:text="${club.entrenador.edad}">0</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Nacionalidad:</strong>
+                        <span th:text="${club.entrenador.nacionalidad}">País</span>
+                    </div>
+                </div>
+            </div>
+            <div th:unless="${club.entrenador != null}" class="empty-message">
+                Este club no tiene entrenador asignado
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <h3>Jugadores (Relación @OneToMany)</h3>
+            <div th:if="${!club.jugadores.isEmpty()}">
+                <ul class="list-items">
+                    <li th:each="jugador : ${club.jugadores}">
+                        <strong th:text="${'#' + jugador.numero + ' - ' + jugador.nombre + ' ' + jugador.apellido}">Jugador</strong>
+                        <span th:text="${' (' + jugador.posicion + ')'}">Posición</span>
+                    </li>
+                </ul>
+            </div>
+            <div th:if="${club.jugadores.isEmpty()}" class="empty-message">
+                Este club no tiene jugadores registrados
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <h3>Competiciones (Relación @ManyToMany)</h3>
+            <div th:if="${!club.competiciones.isEmpty()}">
+                <ul class="list-items">
+                    <li th:each="competicion : ${club.competiciones}">
+                        <strong th:text="${competicion.nombre}">Competición</strong>
+                        <span th:text="${' - Premio: $' + competicion.montoPremio}">Premio</span>
+                    </li>
+                </ul>
+            </div>
+            <div th:if="${club.competiciones.isEmpty()}" class="empty-message">
+                Este club no participa en ninguna competición
+            </div>
+
+            <h4 style="margin-top: 20px;">Inscribir en Competición</h4>
+            <form th:action="@{/clubes/inscribir/{clubId}/__${competicion.id}__(clubId=${club.id})}" method="post" style="display: inline;">
+                <div class="form-group">
+                    <select name="competicionId" id="competicionSelect">
+                        <option value="">-- Seleccionar Competición --</option>
+                        <option th:each="competicion : ${competiciones}" 
+                                th:value="${competicion.id}"
+                                th:text="${competicion.nombre}">
+                            Competición
+                        </option>
+                    </select>
+                </div>
+                <button type="button" class="btn" onclick="inscribirCompeticion()">➕ Inscribir</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function inscribirCompeticion() {
+            const select = document.getElementById('competicionSelect');
+            const competicionId = select.value;
+            if (competicionId) {
+                window.location.href = '/clubes/inscribir/' + [[${club.id}]] + '/' + competicionId;
+            } else {
+                alert('Por favor selecciona una competición');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Clubes</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Gestión de Clubes</h1>
+        </header>
+
+        <nav class="nav-menu">
+            <a th:href="@{/}">🏠 Inicio</a>
+            <a th:href="@{/clubes/nuevo}" class="btn">➕ Nuevo Club</a>
+        </nav>
+
+        <h2>Lista de Clubes</h2>
+
+        <div th:if="${clubes.isEmpty()}" class="empty-message">
+            No hay clubes registrados. ¡Crea el primero!
+        </div>
+
+        <table th:unless="${clubes.isEmpty()}">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Entrenador</th>
+                    <th>Jugadores</th>
+                    <th>Competiciones</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="club : ${clubes}">
+                    <td th:text="${club.id}">1</td>
+                    <td th:text="${club.nombre}">Club Ejemplo</td>
+                    <td th:text="${club.entrenador != null ? club.entrenador.nombre + ' ' + club.entrenador.apellido : 'Sin entrenador'}">Entrenador</td>
+                    <td th:text="${club.jugadores.size()}">0</td>
+                    <td th:text="${club.competiciones.size()}">0</td>
+                    <td class="actions">
+                        <a th:href="@{/clubes/detalle/{id}(id=${club.id})}" class="btn btn-view btn-small">👁️ Ver</a>
+                        <a th:href="@{/clubes/editar/{id}(id=${club.id})}" class="btn btn-edit btn-small">✏️ Editar</a>
+                        <a th:href="@{/clubes/eliminar/{id}(id=${club.id})}" 
+                           class="btn btn-delete btn-small"
+                           onclick="return confirm('¿Estás seguro de eliminar este club?')">🗑️ Eliminar</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

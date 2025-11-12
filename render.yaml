@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: club-futbol
+    env: java
+    buildCommand: mvn clean package -DskipTests
+    startCommand: java -jar target/club-futbol-1.0.0.jar
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: JAVA_OPTS
+        value: "-Xmx512m -Xms256m"

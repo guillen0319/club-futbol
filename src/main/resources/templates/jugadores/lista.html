@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Jugadores</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👤 Gestión de Jugadores</h1>
+        </header>
+
+        <nav class="nav-menu">
+            <a th:href="@{/}">🏠 Inicio</a>
+            <a th:href="@{/jugadores/nuevo}" class="btn">➕ Nuevo Jugador</a>
+        </nav>
+
+        <h2>Lista de Jugadores</h2>
+
+        <div th:if="${jugadores.isEmpty()}" class="empty-message">
+            No hay jugadores registrados. ¡Crea el primero!
+        </div>
+
+        <table th:unless="${jugadores.isEmpty()}">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Número</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Posición</th>
+                    <th>Club</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="jugador : ${jugadores}">
+                    <td th:text="${jugador.id}">1</td>
+                    <td th:text="${jugador.numero}">10</td>
+                    <td th:text="${jugador.nombre}">Juan</td>
+                    <td th:text="${jugador.apellido}">Pérez</td>
+                    <td th:text="${jugador.posicion}">Delantero</td>
+                    <td th:text="${jugador.club != null ? jugador.club.nombre : 'Sin club'}">Club</td>
+                    <td class="actions">
+                        <a th:href="@{/jugadores/editar/{id}(id=${jugador.id})}" class="btn btn-edit btn-small">✏️ Editar</a>
+                        <a th:href="@{/jugadores/eliminar/{id}(id=${jugador.id})}" 
+                           class="btn btn-delete btn-small"
+                           onclick="return confirm('¿Estás seguro de eliminar este jugador?')">🗑️ Eliminar</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

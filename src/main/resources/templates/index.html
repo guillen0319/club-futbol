@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión - Club de Fútbol</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚽ Sistema de Gestión - Club de Fútbol</h1>
+            <p>Gestiona clubes, jugadores, entrenadores y competiciones</p>
+        </header>
+
+        <nav class="nav-menu">
+            <a th:href="@{/clubes}">📋 Clubes</a>
+            <a th:href="@{/jugadores}">👤 Jugadores</a>
+            <a th:href="@{/entrenadores}">👨‍🏫 Entrenadores</a>
+            <a th:href="@{/competiciones}">🏆 Competiciones</a>
+        </nav>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Clubes</h3>
+                <p th:text="${totalClubes}">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Jugadores</h3>
+                <p th:text="${totalJugadores}">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Entrenadores</h3>
+                <p th:text="${totalEntrenadores}">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Competiciones</h3>
+                <p th:text="${totalCompeticiones}">0</p>
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <h3>Bienvenido al Sistema de Gestión</h3>
+            <p>Este sistema te permite gestionar toda la información relacionada con tu club de fútbol:</p>
+            <ul class="list-items">
+                <li><strong>Clubes:</strong> Administra la información de los clubes y sus relaciones con entrenadores</li>
+                <li><strong>Jugadores:</strong> Gestiona el plantel de jugadores de cada club</li>
+                <li><strong>Entrenadores:</strong> Mantén actualizada la información de los entrenadores</li>
+                <li><strong>Competiciones:</strong> Registra las competiciones y los clubes participantes</li>
+            </ul>
+        </div>
+
+        <div class="detail-card">
+            <h3>Relaciones JPA Implementadas</h3>
+            <ul class="list-items">
+                <li><strong>@OneToOne:</strong> Club ↔ Entrenador (Un club tiene un entrenador)</li>
+                <li><strong>@OneToMany:</strong> Club → Jugadores (Un club tiene muchos jugadores)</li>
+                <li><strong>@ManyToOne:</strong> Jugador → Club (Muchos jugadores pertenecen a un club)</li>
+                <li><strong>@ManyToMany:</strong> Club ↔ Competición (Clubes participan en competiciones)</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

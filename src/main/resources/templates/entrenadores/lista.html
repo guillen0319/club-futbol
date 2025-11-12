@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Entrenadores</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👨‍🏫 Gestión de Entrenadores</h1>
+        </header>
+
+        <nav class="nav-menu">
+            <a th:href="@{/}">🏠 Inicio</a>
+            <a th:href="@{/entrenadores/nuevo}" class="btn">➕ Nuevo Entrenador</a>
+        </nav>
+
+        <h2>Lista de Entrenadores</h2>
+
+        <div th:if="${entrenadores.isEmpty()}" class="empty-message">
+            No hay entrenadores registrados. ¡Crea el primero!
+        </div>
+
+        <table th:unless="${entrenadores.isEmpty()}">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Edad</th>
+                    <th>Nacionalidad</th>
+                    <th>Club</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="entrenador : ${entrenadores}">
+                    <td th:text="${entrenador.id}">1</td>
+                    <td th:text="${entrenador.nombre}">Carlos</td>
+                    <td th:text="${entrenador.apellido}">González</td>
+                    <td th:text="${entrenador.edad}">45</td>
+                    <td th:text="${entrenador.nacionalidad}">Argentina</td>
+                    <td th:text="${entrenador.club != null ? entrenador.club.nombre : 'Sin club'}">Club</td>
+                    <td class="actions">
+                        <a th:href="@{/entrenadores/editar/{id}(id=${entrenador.id})}" class="btn btn-edit btn-small">✏️ Editar</a>
+                        <a th:href="@{/entrenadores/eliminar/{id}(id=${entrenador.id})}" 
+                           class="btn btn-delete btn-small"
+                           onclick="return confirm('¿Estás seguro de eliminar este entrenador?')">🗑️ Eliminar</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
